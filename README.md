@@ -136,13 +136,13 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 ## Software Installation and Usage
 
 ### Prerequisites
-- **Arduino IDE**: Latest version
+- **Arduino IDE**
 - **Required Libraries**:
   - `Adafruit PWM Servo Driver Library` (Author: **Adafruit**)
   - `Wire` (Built-in standard library, Author: **Arduino**)
 
 ### Installation Steps
-1. Open the latest **Arduino IDE**.
+1. Open **Arduino IDE**.
 2. Navigate to **Sketch** -> **Include Library** -> **Manage Libraries...**
 3. Search for `Adafruit PWM Servo Driver` by **Adafruit** and click **Install**.
 4. Open [pick_and_place.cpp](file:///c:/Users/DELL/Desktop/Work/robot_arm_control/pick_and_place.cpp) in your IDE (or copy logic into an `.ino` sketch file).
