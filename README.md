@@ -50,7 +50,7 @@ You are free to purchase these components from any vendor or platform of your ch
 
 #### Option A: SG90 Micro Servos (Plastic Gears)
 - Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/sg90-micro-servo-motor?_pos=1&_sid=b9a083096&_ss=r)
-- Robu Link: [Buy on Robu](https://robu.in/product/towerpro-sg90-9gm-1-2kg-180-degree-rotation-servo-motor-good-quality/ )
+- Robu Link: [Buy on Robu](https://robu.in/product/towerpro-sg90-9gm-1-2kg-180-degree-rotation-servo-motor-good-quality/)
 
 #### Option B: MG90S Micro Servos (Metal Gears - Recommended Alternative)
 - Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/mg90s-servo-motor?_pos=1&_sid=ba1144eab&_ss=r)
@@ -133,35 +133,11 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 
 ---
 
-## Software Installation and Usage
+## Verifying I2C Communication
 
-### Prerequisites
-- **Arduino IDE**
-- **Required Libraries**:
-  - `Adafruit PWM Servo Driver Library` (Author: **Adafruit**)
-  - `Wire` (Built-in standard library, Author: **Arduino**)
+Before physically assembling the arm or running the main firmware, verify that your wiring is correct by checking that the Arduino and PCA9685 are communicating properly over I2C.
 
-### Installation Steps
-1. Open **Arduino IDE**.
-2. Navigate to **Sketch** -> **Include Library** -> **Manage Libraries...**
-3. Search for `Adafruit PWM Servo Driver` by **Adafruit** and click **Install**.
-4. Open [`pick_and_place.cpp`](./pick_and_place.cpp) in your IDE (or copy logic into an `.ino` sketch file).
-5. Under **Tools**, configure the target board settings:
-   - **Board**: `Arduino Uno`
-   - **Port**: Select your connected COM port
-   - **Programmer**: Select `Arduino as ISP`
-6. Click **Upload** to compile and flash the firmware to your Arduino Uno.
-
-### Program Logic
-1. **Initialization**: Establishes I2C communication with PCA9685 (`0x40`), sets frequency to 50 Hz, and moves joints to default positions.
-2. **Smooth Interpolation**: `moveServoSmooth()` steps servo angles incrementally to reduce mechanical strain.
-3. **Automated Sequence**: Executes automated pick, lift, base rotation, drop, and reverse home positioning.
-
-### I2C Bus Communication Test
-
-To check whether I2C communication between the Arduino Uno and PCA9685 board is working properly before running the main arm routine, you can flash and run this diagnostic code:
-
-#### C++ I2C Scanner Code
+### C++ I2C Scanner Code
 
 ```cpp
 #include <Wire.h>
@@ -202,7 +178,7 @@ void loop() {
 }
 ```
 
-#### How to Check via Arduino IDE Serial Monitor
+### How to Check via Arduino IDE Serial Monitor
 1. Upload the code above to your Arduino Uno.
 2. Open the Serial Monitor in Arduino IDE (**Tools** -> **Serial Monitor** or `Ctrl + Shift + M`).
 3. In the bottom-right corner dropdown menu of the Serial Monitor, select **115200 baud**.
@@ -213,17 +189,15 @@ void loop() {
 
 ---
 
-## Operational Notes & Hardware Protection
+## Physical Assembly — 90° Servo Alignment (Do This Before Attaching Arm Links)
 
-### 90° Servo Alignment & Calibration During Assembly (Critical)
-
-Keep your Arduino Uno and PCA9685 powered ON and running the alignment sketch below while attaching mechanical arm links and screwing down servo horns. 
+Keep your Arduino Uno and PCA9685 powered ON and running the alignment sketch below while attaching mechanical arm links and screwing down servo horns.
 
 If you mount arm links onto unpowered servos or at random angles, operating the arm later will cause the motors to hit physical end-stops, resulting in loud **gear-grinding sounds**, jammed mechanical joints, or stripped gears.
 
 > **Note on Channels**: Channel assignments in the code below (CH0 to CH5) are examples. Channels may vary depending on which header port on the PCA9685 board you plug each servo motor into.
 
-#### C++ Alignment & Zeroing Code
+### C++ Alignment & Zeroing Code
 
 ```cpp
 /*
@@ -275,6 +249,36 @@ void loop() {
   // Keep holding neutral 90-degree positions continuously during physical assembly
 }
 ```
+
+---
+
+## Software Installation and Usage
+
+### Prerequisites
+- **Arduino IDE**
+- **Required Libraries**:
+  - `Adafruit PWM Servo Driver Library` (Author: **Adafruit**)
+  - `Wire` (Built-in standard library, Author: **Arduino**)
+
+### Installation Steps
+1. Open **Arduino IDE**.
+2. Navigate to **Sketch** -> **Include Library** -> **Manage Libraries...**
+3. Search for `Adafruit PWM Servo Driver` by **Adafruit** and click **Install**.
+4. Open [`pick_and_place.cpp`](./pick_and_place.cpp) in your IDE (or copy logic into an `.ino` sketch file).
+5. Under **Tools**, configure the target board settings:
+   - **Board**: `Arduino Uno`
+   - **Port**: Select your connected COM port
+   - **Programmer**: Select `Arduino as ISP`
+6. Click **Upload** to compile and flash the firmware to your Arduino Uno.
+
+### Program Logic
+1. **Initialization**: Establishes I2C communication with PCA9685 (`0x40`), sets frequency to 50 Hz, and moves joints to default positions.
+2. **Smooth Interpolation**: `moveServoSmooth()` steps servo angles incrementally to reduce mechanical strain.
+3. **Automated Sequence**: Executes automated pick, lift, base rotation, drop, and reverse home positioning.
+
+---
+
+## Operational Notes & Hardware Protection
 
 - **Gripper Angle Constraint**: The gripper mechanism physically cannot exceed **75 degrees**. Software must strictly constrain gripper targets to `0° - 75°` (`GRIPPER_MAX_ANGLE = 75`) to avoid mechanical binding and servo burn-out.
 - **Power Sequencing**: Turn on the 5V SMPS before or alongside the Arduino board to avoid logic resets caused by voltage drops under servo draw.
