@@ -1,6 +1,6 @@
 # Robotic Arm Control System
 
-A control system for a 6-axis robotic arm driven by an Arduino Uno R3, PCA9685 16-channel PWM servo controller, high-torque MG996R servos for primary arm links, and micro servos (SG90 / MG90) for wrist and end-effector control.
+A control system for a 6-axis robotic arm driven by an Arduino Uno R3, PCA9685 16-channel PWM servo controller, high-torque MG996R servos for primary arm links, and micro servos (SG90 or MG90S) for wrist and end-effector control.
 
 ## Overview
 
@@ -12,49 +12,68 @@ The included software implements smooth motion interpolation between targets and
 
 ## Hardware Components & Bill of Materials
 
-Components can be purchased from electronic suppliers such as **Robu.in** or **Robocraze**. Product link placeholders are provided below for both stores (with the robotic arm frame/hand sourced from **Amazon**).
+You are free to purchase these components from any vendor or platform of your choice. The links provided below represent the exact parts used in this project build.
 
-1. **Robotic Arm Frame / Hand Kit**
-   - Quantity: 1
-   - Function: Physical chassis, structural brackets, and gripper mechanism.
-   - Amazon Link: [Amazon Link](LINK_HERE)
+- **Vendor Availability Note**: **Robocraze** is recommended primarily for faster delivery within Bangalore, whereas **Robu.in** provides reliable delivery across India.
 
-2. **Arduino Uno R3**
-   - Quantity: 1
-   - Function: Microcontroller board running the control firmware and issuing I2C commands.
-   - Robu Link: [Robu Link](LINK_HERE)
-   - Robocraze Link: [Robocraze Link](LINK_HERE)
+### 1. Robotic Arm Frame & Hand Kit
+- Quantity: 1
+- Description: Mechanical arm frame structure, joints, and end-effector gripper assembly.
+- Amazon Link: [Buy on Amazon](https://amzn.in/d/0aBZkqDW)
 
-3. **PCA9685 16-Channel PWM Servo Driver Board**
-   - Quantity: 1
-   - Function: Offloads 50 Hz PWM generation from the microcontroller across servo outputs.
-   - Robu Link: [Robu Link](LINK_HERE)
-   - Robocraze Link: [Robocraze Link](LINK_HERE)
+### 2. Arduino Uno R3
+- Quantity: 1
+- Description: Microcontroller running control firmware and transmitting I2C commands to the servo driver board.
+- **Important Note**: Ensure whether your selected listing includes the **USB Type-B cable**. If purchasing the bare board without a bundled cable, you must acquire a USB Type-B cable separately to flash firmware from a computer.
+- Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/uno-smd-board-compatible-with-arduino?_pos=1&_sid=d8d68b1e8&_ss=r)
+- Robu Link: [Buy on Robu](https://robu.in/product/arduino-uno-r3/)
 
-4. **MG996R Servo Motors**
-   - Quantity: 3
-   - Function: High-torque metal gear servos powering the primary structural joints (Base, Shoulder, Elbow).
-   - Robu Link: [Robu Link](LINK_HERE)
-   - Robocraze Link: [Robocraze Link](LINK_HERE)
+### 3. PCA9685 16-Channel PWM Servo Driver Board
+- Quantity: 1
+- Description: Offloads 50 Hz PWM signal generation from the microcontroller via I2C interface.
+- Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/pca9685-16-channel-servo-motor-driversoldered?_pos=1&_sid=59d16c838&_ss=r)
+- Robu Link: [Buy on Robu](https://robu.in/product/16-channel-12-bit-pwmservo-driver-i2c-interface-pca9685-arduino-raspberry-pi/)
 
-5. **SG90 / MG90 Micro Servo Motors**
-   - Quantity: 3
-   - Function: Compact micro servos for Wrist Roll, Wrist Pitch, and Gripper actuation. MG90 / MG90S metal-gear micro servos can be used as a direct upgrade/alternative.
-   - **Gear Type Note**: In standard hobby servo naming conventions, **SG** indicates plastic/nylon gearing (e.g., SG90), whereas **MG** indicates metal gearing (e.g., MG90, MG996R). Metal gears offer higher torque capacity and resistance to gear stripping under mechanical load.
-   - Robu Link: [Robu Link](LINK_HERE)
-   - Robocraze Link: [Robocraze Link](LINK_HERE)
+### 4. MG996R Servo Motors
+- Quantity: 3
+- Description: High-torque metal gear servos powering the primary load-bearing joints (Base, Shoulder, Elbow).
+- Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/mg996r-servo-motor?_pos=1&_sid=9baf387c8&_ss=r)
+- Robu Link: [Buy on Robu](https://robu.in/product/towerpro-mg996r-digital-high-torque-servo-motor/)
 
-6. **5V 5A Switched-Mode Power Supply (SMPS)**
-   - Quantity: 1
-   - Function: Supplies dedicated 5V power to the PCA9685 terminal block (V+) for servo power.
-   - Robu Link: [Robu Link](LINK_HERE)
-   - Robocraze Link: [Robocraze Link](LINK_HERE)
+### 5. Micro Servo Motors (SG90 or MG90S)
+- Quantity: 3
+- Description: Compact micro servos for Wrist Roll, Wrist Pitch, and Gripper actuation.
+- **Gear Type Difference**:
+  - **SG Series (SG90)**: Features plastic / nylon gears. Lightweight and budget-friendly.
+  - **MG Series (MG90S)**: Features metal gears. Provides higher durability, resistance to mechanical wear, and better torque under load.
 
-7. **Male-to-Female Jumper Wires**
-   - Quantity: 1 set
-   - Function: Signal connections between Arduino I2C pins, PCA9685 header pins, and ground lines.
-   - Robu Link: [Robu Link](LINK_HERE)
-   - Robocraze Link: [Robocraze Link](LINK_HERE)
+#### Option A: SG90 Micro Servos (Plastic Gears)
+- Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/sg90-micro-servo-motor?_pos=1&_sid=b9a083096&_ss=r)
+- Robu Link: [Buy on Robu](https://robu.in/product/towerpro-sg90-9gm-1-2kg-180-degree-rotation-servo-motor-good-quality/ )
+
+#### Option B: MG90S Micro Servos (Metal Gears - Recommended Alternative)
+- Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/mg90s-servo-motor?_pos=1&_sid=ba1144eab&_ss=r)
+- Robu Link: [Buy on Robu](https://robu.in/product/mg90s-9g-servo-metal-gear/)
+
+### 6. 5V 5A Switched-Mode Power Supply (SMPS)
+- Quantity: 1
+- Description: Delivers dedicated 5V power to the PCA9685 terminal block (V+) to handle joint motor currents without overloading the Arduino.
+- **Specification Note**: A **5V 5A supply is the minimum baseline requirement** for steady multi-servo operation. You can source a 5V 5A SMPS from other suppliers if desired.
+- Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/5v-5a-smps-power-supply-1?variant=42924666683616&country=IN&currency=INR)
+- Robu Link: N/A (Not listed on Robu; can be sourced elsewhere if needed)
+
+### 7. Jumper Wires
+- Quantity: 1 set
+- Description: Wire connections between Arduino I2C pins, PCA9685 logic headers, and common ground terminals.
+
+#### Option A: Male-to-Female (M2F) Jumper Wires Only (Required for this build)
+- Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/f2m-jumper-wires-20cm-40pcs?_pos=2&_sid=f84d54f21&_ss=r)
+- Robu Link: [Buy on Robu](https://robu.in/product/male-to-female-jumper-wires-40-pcs-10cm/)
+
+#### Option B: Complete Jumper Wire Combo Set (M2M + M2F + F2F)
+- Description: Recommended if you plan to expand your setup, use breadboards, or work on future prototyping projects.
+- Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/jumper-wire-set-m2m-m2f-f2f-40-pcs-each?_pos=1&_sid=f84d54f21&_ss=r)
+- Robu Link: N/A (Combo set not available on Robu)
 
 ---
 
