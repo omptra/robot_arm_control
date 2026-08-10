@@ -159,7 +159,7 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 
 ### I2C Bus Communication Test
 
-To check whether I2C communication between the Arduino Uno and PCA9685 board is working properly before running the main arm routine, you can run this diagnostic code:
+To check whether I2C communication between the Arduino Uno and PCA9685 board is working properly before running the main arm routine, you can flash and run this diagnostic code:
 
 #### C++ I2C Scanner Code
 
@@ -168,7 +168,7 @@ To check whether I2C communication between the Arduino Uno and PCA9685 board is 
 
 void setup() {
   Wire.begin();
-  Serial.begin(9600);
+  Serial.begin(115200); // 115200 baud rate
   while (!Serial);
   Serial.println("\nI2C Scanner Initializing...");
 }
@@ -202,16 +202,22 @@ void loop() {
 }
 ```
 
+#### How to Check via Arduino IDE Serial Monitor
+1. Upload the code above to your Arduino Uno.
+2. Open the Serial Monitor in Arduino IDE (**Tools** -> **Serial Monitor** or `Ctrl + Shift + M`).
+3. In the bottom-right corner dropdown menu of the Serial Monitor, select **115200 baud**.
+4. You will see live scan updates every 5 seconds.
+
 #### Bash Command for Terminal / CLI Verification
 
-If you are using `arduino-cli` in a bash shell or terminal, execute the command line below to compile, upload, and read the serial output:
+If you are using `arduino-cli` in a bash shell or terminal, execute the command line below to compile, upload, and open the serial monitor at 115200 baud:
 
 ```bash
-# Compile, upload, and monitor I2C bus scan (replace COM3 with your connected Arduino port)
-arduino-cli compile --fqbn arduino:avr:uno sketch.ino && arduino-cli upload -p COM3 --fqbn arduino:avr:uno sketch.ino && arduino-cli monitor -p COM3 -c baudrate=9600
+# Compile, upload, and monitor I2C bus scan at 115200 baud (replace COM3 with your connected Arduino port)
+arduino-cli compile --fqbn arduino:avr:uno sketch.ino && arduino-cli upload -p COM3 --fqbn arduino:avr:uno sketch.ino && arduino-cli monitor -p COM3 -c baudrate=115200
 ```
 
-> **Expected Verification Output**: When connected properly, your Serial Monitor (at 9600 baud) will display:
+> **Expected Verification Output**: When connected properly, the Serial Monitor (at **115200 baud**) will display:
 > `I2C device found at address 0x40 !` (Default PCA9685 driver address).
 
 ---
