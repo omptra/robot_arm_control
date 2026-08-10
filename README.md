@@ -157,6 +157,63 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 2. **Smooth Interpolation**: `moveServoSmooth()` steps servo angles incrementally to reduce mechanical strain.
 3. **Automated Sequence**: Executes automated pick, lift, base rotation, drop, and reverse home positioning.
 
+### I2C Bus Communication Test
+
+To check whether I2C communication between the Arduino Uno and PCA9685 board is working properly before running the arm, you can flash the diagnostic sketch [i2c_scanner.cpp](file:///c:/Users/DELL/Desktop/Work/robot_arm_control/i2c_scanner.cpp).
+
+#### C++ I2C Scanner Code
+
+```cpp
+#include <Wire.h>
+
+void setup() {
+  Wire.begin();
+  Serial.begin(9600);
+  while (!Serial);
+  Serial.println("\nI2C Scanner Initializing...");
+}
+
+void loop() {
+  byte error, address;
+  int nDevices = 0;
+
+  Serial.println("Scanning I2C bus...");
+
+  for (address = 1; address < 127; address++) {
+    Wire.beginTransmission(address);
+    error = Wire.endTransmission();
+
+    if (error == 0) {
+      Serial.print("I2C device found at address 0x");
+      if (address < 16) Serial.print("0");
+      Serial.print(address, HEX);
+      Serial.println(" !");
+      nDevices++;
+    }
+  }
+
+  if (nDevices == 0) {
+    Serial.println("No I2C devices found. Check SDA/SCL wiring and VCC/GND connections.");
+  } else {
+    Serial.println("I2C Scan Complete.\n");
+  }
+
+  delay(5000);
+}
+```
+
+#### Bash Command for Terminal / CLI Verification
+
+If you are using `arduino-cli` in a bash shell or terminal, execute the command line below to compile, upload, and read the serial output:
+
+```bash
+# Compile, upload, and monitor I2C bus scan (replace COM3 with your connected Arduino port)
+arduino-cli compile --fqbn arduino:avr:uno i2c_scanner.cpp && arduino-cli upload -p COM3 --fqbn arduino:avr:uno i2c_scanner.cpp && arduino-cli monitor -p COM3 -c baudrate=9600
+```
+
+> **Expected Verification Output**: When connected properly, your Serial Monitor (at 9600 baud) will display:
+> `I2C device found at address 0x40 !` (Default PCA9685 driver address).
+
 ---
 
 ## Operational Notes & Hardware Protection
