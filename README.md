@@ -159,7 +159,7 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 
 ### I2C Bus Communication Test
 
-To check whether I2C communication between the Arduino Uno and PCA9685 board is working properly before running the arm, you can flash the diagnostic sketch [i2c_scanner.cpp](file:///c:/Users/DELL/Desktop/Work/robot_arm_control/i2c_scanner.cpp).
+To check whether I2C communication between the Arduino Uno and PCA9685 board is working properly before running the main arm routine, you can run this diagnostic code:
 
 #### C++ I2C Scanner Code
 
@@ -208,7 +208,7 @@ If you are using `arduino-cli` in a bash shell or terminal, execute the command 
 
 ```bash
 # Compile, upload, and monitor I2C bus scan (replace COM3 with your connected Arduino port)
-arduino-cli compile --fqbn arduino:avr:uno i2c_scanner.cpp && arduino-cli upload -p COM3 --fqbn arduino:avr:uno i2c_scanner.cpp && arduino-cli monitor -p COM3 -c baudrate=9600
+arduino-cli compile --fqbn arduino:avr:uno sketch.ino && arduino-cli upload -p COM3 --fqbn arduino:avr:uno sketch.ino && arduino-cli monitor -p COM3 -c baudrate=9600
 ```
 
 > **Expected Verification Output**: When connected properly, your Serial Monitor (at 9600 baud) will display:
