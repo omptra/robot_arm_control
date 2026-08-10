@@ -102,8 +102,8 @@ These general video resources by community creators cover mechanical assembly, w
 
 | Arduino Uno Pin | PCA9685 Pin | Description |
 | :--- | :--- | :--- |
-| A4 | SDA | I2C Data Line |
-| A5 | SCL | I2C Clock Line |
+| SDA (or A4) | SDA | I2C Data Line |
+| SCL (or A5) | SCL | I2C Clock Line |
 | 5V | VCC | Logic Power (5V) |
 | GND | GND | Common Logic Ground |
 
