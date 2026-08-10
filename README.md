@@ -60,6 +60,7 @@ You are free to purchase these components from any vendor or platform of your ch
 - Quantity: 1
 - Description: Delivers dedicated 5V power to the PCA9685 terminal block (V+) to handle joint motor currents without overloading the Arduino.
 - **Specification Note**: A **5V 5A supply is the minimum baseline requirement** for steady multi-servo operation. You can source a 5V 5A SMPS from other suppliers if desired.
+- **Wiring Setup Video**: [Watch SMPS Connection Tutorial on YouTube](https://www.youtube.com/watch?v=aw3myKC9ZSE)
 - Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/5v-5a-smps-power-supply-1?variant=42924666683616&country=IN&currency=INR)
 - Robu Link: N/A (Not listed on Robu; can be sourced elsewhere if needed)
 
@@ -112,6 +113,7 @@ These general video resources by community creators cover mechanical assembly, w
 - **SMPS +5V Output** -> Connected to **PCA9685 Terminal Block (V+)**
 - **SMPS GND Output** -> Connected to **PCA9685 Terminal Block (GND)**
 - **Common Ground Connection**: Connect PCA9685 GND to Arduino GND so signal reference voltages align.
+- **SMPS Wiring Tutorial**: For detailed visual instructions on connecting the 5V 5A SMPS to AC mains and the PCA9685 driver, refer to this video guide: [Watch SMPS Connection Guide on YouTube](https://www.youtube.com/watch?v=aw3myKC9ZSE)
 
 ---
 
