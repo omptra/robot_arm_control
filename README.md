@@ -136,16 +136,21 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 ## Software Installation and Usage
 
 ### Prerequisites
-- Arduino IDE (v1.8.x or v2.x)
-- Required Library: `Adafruit PWM Servo Driver Library`
+- **Arduino IDE**: Latest version
+- **Required Libraries**:
+  - `Adafruit PWM Servo Driver Library` (Author: **Adafruit**)
+  - `Wire` (Built-in standard library, Author: **Arduino**)
 
 ### Installation Steps
-1. Open Arduino IDE.
+1. Open the latest **Arduino IDE**.
 2. Navigate to **Sketch** -> **Include Library** -> **Manage Libraries...**
-3. Search for `Adafruit PWM Servo Driver` and install the package.
-4. Open [pick_and_place.cpp](file:///c:/Users/DELL/Desktop/Work/robot_arm_control/pick_and_place.cpp) in your IDE or transfer logic into an `.ino` sketch.
-5. Select **Arduino Uno** and your target port under **Tools**.
-6. Compile and upload the sketch.
+3. Search for `Adafruit PWM Servo Driver` by **Adafruit** and click **Install**.
+4. Open [pick_and_place.cpp](file:///c:/Users/DELL/Desktop/Work/robot_arm_control/pick_and_place.cpp) in your IDE (or copy logic into an `.ino` sketch file).
+5. Under **Tools**, configure the target board settings:
+   - **Board**: `Arduino Uno`
+   - **Port**: Select your connected COM port
+   - **Programmer**: Select `Arduino as ISP`
+6. Click **Upload** to compile and flash the firmware to your Arduino Uno.
 
 ### Program Logic
 1. **Initialization**: Establishes I2C communication with PCA9685 (`0x40`), sets frequency to 50 Hz, and moves joints to default positions.
