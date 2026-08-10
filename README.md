@@ -78,25 +78,21 @@ You are free to purchase these components from any vendor or platform of your ch
 
 ---
 
-## Video Guides and Setup Tutorials
+## Video Guides & External Reference Tutorials
 
-Use these video resources for mechanical assembly, wiring, and software configuration:
+These general video resources by community creators cover mechanical assembly, wiring concepts, and operational setups. You can use these videos as visual references for constructing your arm and modify your robotic arm setup to perform whatever custom routines or tasks you desire.
 
-- **Assembly Guide Video**
-  - Video Link: [Watch Video](LINK_HERE)
-  - Description: Step-by-step mechanical assembly of the robotic arm frame and servo horn positioning.
+1. **Robotic Arm Reference Guide 1**
+   - Video Link: [Watch on YouTube](https://www.youtube.com/watch?v=ZEir102PxJ8)
+   - Description: General overview covering arm assembly, servo positioning, and control setups.
 
-- **Wiring and Electrical Connection Guide**
-  - Video Link: [Watch Video](LINK_HERE)
-  - Description: Wiring layout between the 5V SMPS, PCA9685 power terminal, and Arduino Uno.
+2. **Robotic Arm Reference Guide 2**
+   - Video Link: [Watch on YouTube](https://www.youtube.com/watch?v=c6mrcNEFBoA)
+   - Description: Comprehensive tutorial detailing hardware interconnections and operational demonstrations.
 
-- **Servo Calibration and Zeroing Guide**
-  - Video Link: [Watch Video](LINK_HERE)
-  - Description: Centering servo horns prior to mechanical attachment to maintain expected zero offsets.
-
-- **Operation and Software Setup Guide**
-  - Video Link: [Watch Video](LINK_HERE)
-  - Description: Demonstrates uploading code via Arduino IDE and executing the pick-and-place task.
+3. **Robotic Arm Reference Guide 3**
+   - Video Link: [Watch on YouTube](https://www.youtube.com/watch?v=_B3gWd3A_SI)
+   - Description: Walkthrough demonstrating servo wiring, driver connections, and arm control concepts.
 
 ---
 
