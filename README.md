@@ -56,10 +56,11 @@ You are free to purchase these components from any vendor or platform of your ch
 - Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/mg90s-servo-motor?_pos=1&_sid=ba1144eab&_ss=r)
 - Robu Link: [Buy on Robu](https://robu.in/product/mg90s-9g-servo-metal-gear/)
 
-### 6. 5V 5A Switched-Mode Power Supply (SMPS)
+### 6. 5V 5A Switched-Mode Power Supply (SMPS) & AC Plug Cable
 - Quantity: 1
 - Description: Delivers dedicated 5V power to the PCA9685 terminal block (V+) to handle joint motor currents without overloading the Arduino.
 - **Specification Note**: A **5V 5A supply is the minimum baseline requirement** for steady multi-servo operation. You can source a 5V 5A SMPS from other suppliers if desired.
+- **AC Plug Cable / Socket Wiring**: You will need an AC power cord with a plug header (or 2-pin / 3-pin AC plug wire) to connect wall socket power to the SMPS input terminals (L, N, GND). Using a standard molded plug cable makes it easy to safely plug in and disconnect from wall sockets. Feel free to buy this cable from any local electrical shop or online store.
 - **Wiring Setup Video**: [Watch SMPS Connection Tutorial on YouTube](https://www.youtube.com/watch?v=aw3myKC9ZSE)
 - Robocraze Link: [Buy on Robocraze](https://robocraze.com/products/5v-5a-smps-power-supply-1?variant=42924666683616&country=IN&currency=INR)
 - Robu Link: N/A (Not listed on Robu; can be sourced elsewhere if needed)
@@ -117,6 +118,7 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 
 ### Power Distribution
 
+- **AC Power Plug**: Wire an AC power plug cable (Line, Neutral, Ground) to the SMPS input screw terminals. Using a plug header allows easy plugging and unplugging from wall power outlets.
 - **SMPS +5V Output** -> Connected to **PCA9685 Terminal Block (V+)**
 - **SMPS GND Output** -> Connected to **PCA9685 Terminal Block (GND)**
 - **Common Ground Connection**: Connect PCA9685 GND to Arduino GND so signal reference voltages align.
