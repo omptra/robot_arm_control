@@ -101,11 +101,18 @@ These general video resources by community creators cover mechanical assembly, w
 
 ### I2C Connections (Arduino Uno to PCA9685)
 
-| Arduino Uno Pin | PCA9685 Pin | Description |
+Connect the Arduino Uno logic and I2C lines directly to the header pins on the PCA9685 driver board:
+
+- **Arduino SDA (or Pin A4)** -> Connected to **PCA9685 SDA**
+- **Arduino SCL (or Pin A5)** -> Connected to **PCA9685 SCL**
+- **Arduino 5V** -> Connected to **PCA9685 VCC** *(Logic power for the PCA9685 board)*
+- **Arduino GND** -> Connected to **PCA9685 GND** *(Common ground reference)*
+
+| Arduino Uno Pin | PCA9685 Header Pin | Description |
 | :--- | :--- | :--- |
-| SDA (or A4) | SDA | I2C Data Line |
-| SCL (or A5) | SCL | I2C Clock Line |
-| 5V | VCC | Logic Power (5V) |
+| SDA (Pin A4) | SDA | I2C Data Line |
+| SCL (Pin A5) | SCL | I2C Clock Line |
+| 5V | VCC | 5V Driver Logic Power |
 | GND | GND | Common Logic Ground |
 
 ### Power Distribution
