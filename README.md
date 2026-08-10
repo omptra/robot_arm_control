@@ -124,11 +124,11 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 - **Common Ground Connection**: Connect PCA9685 GND to Arduino GND so signal reference voltages align.
 - **SMPS Wiring Tutorial**: For detailed visual instructions on connecting the 5V 5A SMPS to AC mains and the PCA9685 driver, refer to this video guide: [Watch SMPS Connection Guide on YouTube](https://www.youtube.com/watch?v=aw3myKC9ZSE)
 
-### Wiring Diagram & Schematic
+### PCA9685 Board Wiring Diagram
 
-![Robotic Arm Wiring Diagram](./wiring_diagram.png)
+![PCA9685 Board Wiring Diagram](./pca9685_diagram.png)
 
-> **Note**: Place your wiring diagram image file in this repository folder (e.g., named `wiring_diagram.png` or `wiring_diagram.jpg`) and it will render automatically above.
+> **Note**: Place your PCA9685 board diagram image file in this repository folder (e.g., named `pca9685_diagram.png` or `pca9685_diagram.jpg`) and it will render automatically above.
 
 ---
 
