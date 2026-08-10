@@ -1,0 +1,12 @@
+# Arduino / C++ build files and directories
+*.hex
+*.elf
+*.o
+*.bin
+build/
+.vscode/
+.idea/
+
+# OS metadata files
+.DS_Store
+Thumbs.db
