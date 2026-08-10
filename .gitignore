@@ -1,12 +1,29 @@
-# Arduino / C++ build files and directories
+# Arduino / C++ build outputs and binaries
 *.hex
 *.elf
 *.o
 *.bin
+*.eep
+*.lst
+*.map
+*.d
+*.out
+*.so
+*.a
 build/
+
+# IDE and Editor settings
 .vscode/
 .idea/
+*.swp
+*~
+
+# Temporary and log files
+*.tmp
+*.bak
+*.log
 
 # OS metadata files
 .DS_Store
 Thumbs.db
+Desktop.ini
