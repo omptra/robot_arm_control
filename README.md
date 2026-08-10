@@ -119,16 +119,17 @@ Connect the Arduino Uno logic and I2C lines directly to the header pins on the P
 ### Power Distribution
 
 - **AC Mains Connection**: Wire a **3-pin plug top** with AC wires (Live, Neutral, Earth/Ground) to the SMPS input screw terminals. Using a 3-pin plug top ensures safety grounding and enables quick plugging and unplugging from wall sockets.
-- **SMPS +5V Output** -> Connected to **PCA9685 Terminal Block (V+)**
-- **SMPS GND Output** -> Connected to **PCA9685 Terminal Block (GND)**
+- **SMPS +5V Output** -> Connected to **PCA9685 Green Screw Terminal (V+)**
+- **SMPS GND Output** -> Connected to **PCA9685 Green Screw Terminal (GND)**
+- **Critical Wiring Warning**: Connect the external 5V 5A power supply lines ONLY to the **green 2-pin screw terminal block located at the top-middle of the PCA9685 board** (as shown in the diagram below). Do **NOT** wire the main power supply into any other `V+` or `GND` header pins on the side of the board.
 - **Common Ground Connection**: Connect PCA9685 GND to Arduino GND so signal reference voltages align.
 - **SMPS Wiring Tutorial**: For detailed visual instructions on connecting the 5V 5A SMPS to AC mains and the PCA9685 driver, refer to this video guide: [Watch SMPS Connection Guide on YouTube](https://www.youtube.com/watch?v=aw3myKC9ZSE)
 
 ### PCA9685 Board Wiring Diagram
 
-![PCA9685 Board Wiring Diagram](./pca9685_diagram.png)
+![PCA9685 Board Wiring Diagram](./pca9685_circuit_diagram.jpg)
 
-> **Note**: Place your PCA9685 board diagram image file in this repository folder (e.g., named `pca9685_diagram.png` or `pca9685_diagram.jpg`) and it will render automatically above.
+> **Wiring Reference**: As illustrated in the diagram above, external 5V power from the SMPS must be wired directly into the **green 2-pin screw terminal block at the top middle of the board**, not the secondary side header pins.
 
 ---
 
