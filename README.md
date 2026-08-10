@@ -206,18 +206,9 @@ void loop() {
 1. Upload the code above to your Arduino Uno.
 2. Open the Serial Monitor in Arduino IDE (**Tools** -> **Serial Monitor** or `Ctrl + Shift + M`).
 3. In the bottom-right corner dropdown menu of the Serial Monitor, select **115200 baud**.
-4. You will see live scan updates every 5 seconds.
+4. You will see live I2C bus scan updates every 5 seconds.
 
-#### Bash Command for Terminal / CLI Verification
-
-If you are using `arduino-cli` in a bash shell or terminal, execute the command line below to compile, upload, and open the serial monitor at 115200 baud:
-
-```bash
-# Compile, upload, and monitor I2C bus scan at 115200 baud (replace COM3 with your connected Arduino port)
-arduino-cli compile --fqbn arduino:avr:uno sketch.ino && arduino-cli upload -p COM3 --fqbn arduino:avr:uno sketch.ino && arduino-cli monitor -p COM3 -c baudrate=115200
-```
-
-> **Expected Verification Output**: When connected properly, the Serial Monitor (at **115200 baud**) will display:
+> **Expected Output**: When connected properly, the Serial Monitor (at **115200 baud**) will display:  
 > `I2C device found at address 0x40 !` (Default PCA9685 driver address).
 
 ---
