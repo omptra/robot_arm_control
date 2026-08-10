@@ -215,7 +215,67 @@ void loop() {
 
 ## Operational Notes & Hardware Protection
 
-- **90° Servo Alignment During Assembly (Critical)**: Keep the Arduino and PCA9685 powered ON running code that holds all servos at **90 degrees** (neutral position) while attaching the servo horns and physical robot arm links. If you mount the arm links onto unpowered servos or at random angles, operating the arm later will cause the motors to hit mechanical end-stops, resulting in loud **gear-grinding sounds**, jammed links, or stripped servo gears.
-- **Gripper Angle Constraint**: The software limits gripper movement (`GRIPPER_MAX_ANGLE = 75`) to avoid mechanical strain or binding on the end-effector.
+### 90° Servo Alignment & Calibration During Assembly (Critical)
+
+Keep your Arduino Uno and PCA9685 powered ON and running the alignment sketch below while attaching mechanical arm links and screwing down servo horns. 
+
+If you mount arm links onto unpowered servos or at random angles, operating the arm later will cause the motors to hit physical end-stops, resulting in loud **gear-grinding sounds**, jammed mechanical joints, or stripped gears.
+
+> **Note on Channels**: Channel assignments in the code below (CH0 to CH5) are examples. Channels may vary depending on which header port on the PCA9685 board you plug each servo motor into.
+
+#### C++ Alignment & Zeroing Code
+
+```cpp
+/*
+  90-Degree Servo Alignment & Calibration Sketch
+  -----------------------------------------------
+  Run this sketch while attaching mechanical limbs and servo horns.
+  This holds all structural servos at 90 degrees (neutral center)
+  and keeps the gripper within its 0 to 75 degree mechanical limit.
+*/
+
+#include <Wire.h>
+#include <Adafruit_PWMServoDriver.h>
+
+Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver(0x40);
+
+#define SERVOMIN 102 // Pulse length for 0 degrees
+#define SERVOMAX 512 // Pulse length for 180 degrees
+
+// Example channel mapping (Adjust channel numbers based on your PCA9685 wiring)
+#define BASE_CH        0 // MG996R (Base rotation)
+#define SHOULDER_CH    1 // MG996R (Shoulder lift)
+#define ELBOW_CH       2 // MG996R (Elbow joint)
+#define WRIST_ROLL_CH  3 // SG90 / MG90S (Wrist rotation)
+#define WRIST_PITCH_CH 4 // SG90 / MG90S (Wrist tilt)
+#define GRIPPER_CH     5 // SG90 / MG90S (Gripper claw: MUST be 0-75 deg MAX)
+
+int angleToPulse(int angle) {
+  angle = constrain(angle, 0, 180);
+  return map(angle, 0, 180, SERVOMIN, SERVOMAX);
+}
+
+void setup() {
+  pwm.begin();
+  pwm.setPWMFreq(50); // 50 Hz servo refresh rate
+  delay(10);
+
+  // Hold all major arm joints at 90 degrees (neutral position)
+  pwm.setPWM(BASE_CH, 0, angleToPulse(90));
+  pwm.setPWM(SHOULDER_CH, 0, angleToPulse(90));
+  pwm.setPWM(ELBOW_CH, 0, angleToPulse(90));
+  pwm.setPWM(WRIST_ROLL_CH, 0, angleToPulse(90));
+  pwm.setPWM(WRIST_PITCH_CH, 0, angleToPulse(90));
+
+  // Gripper: Set to 0 degrees open (DO NOT exceed 75 degrees max for gripper)
+  pwm.setPWM(GRIPPER_CH, 0, angleToPulse(0));
+}
+
+void loop() {
+  // Keep holding neutral 90-degree positions continuously during physical assembly
+}
+```
+
+- **Gripper Angle Constraint**: The gripper mechanism physically cannot exceed **75 degrees**. Software must strictly constrain gripper targets to `0° - 75°` (`GRIPPER_MAX_ANGLE = 75`) to avoid mechanical binding and servo burn-out.
 - **Power Sequencing**: Turn on the 5V SMPS before or alongside the Arduino board to avoid logic resets caused by voltage drops under servo draw.
 - **Pulse Width Tuning**: Min/Max pulse parameters (`SERVOMIN` = 102, `SERVOMAX` = 512) correspond to standard 1ms–2ms PWM pulse signals. Adjust in software if physical calibration varies across servo models.
