@@ -104,15 +104,15 @@ These general video resources by community creators cover mechanical assembly, w
 
 Connect the Arduino Uno logic and I2C lines directly to the header pins on the PCA9685 driver board:
 
-- **Arduino SDA (or Pin A4)** -> Connected to **PCA9685 SDA**
-- **Arduino SCL (or Pin A5)** -> Connected to **PCA9685 SCL**
+- **Arduino SDA** -> Connected to **PCA9685 SDA**
+- **Arduino SCL** -> Connected to **PCA9685 SCL**
 - **Arduino 5V** -> Connected to **PCA9685 VCC** *(Logic power for the PCA9685 board)*
 - **Arduino GND** -> Connected to **PCA9685 GND** *(Common ground reference)*
 
 | Arduino Uno Pin | PCA9685 Header Pin | Description |
 | :--- | :--- | :--- |
-| SDA (Pin A4) | SDA | I2C Data Line |
-| SCL (Pin A5) | SCL | I2C Clock Line |
+| SDA | SDA | I2C Data Line |
+| SCL | SCL | I2C Clock Line |
 | 5V | VCC | 5V Driver Logic Power |
 | GND | GND | Common Logic Ground |
 
@@ -215,6 +215,7 @@ void loop() {
 
 ## Operational Notes & Hardware Protection
 
+- **90° Servo Alignment During Assembly (Critical)**: Keep the Arduino and PCA9685 powered ON running code that holds all servos at **90 degrees** (neutral position) while attaching the servo horns and physical robot arm links. If you mount the arm links onto unpowered servos or at random angles, operating the arm later will cause the motors to hit mechanical end-stops, resulting in loud **gear-grinding sounds**, jammed links, or stripped servo gears.
 - **Gripper Angle Constraint**: The software limits gripper movement (`GRIPPER_MAX_ANGLE = 75`) to avoid mechanical strain or binding on the end-effector.
 - **Power Sequencing**: Turn on the 5V SMPS before or alongside the Arduino board to avoid logic resets caused by voltage drops under servo draw.
 - **Pulse Width Tuning**: Min/Max pulse parameters (`SERVOMIN` = 102, `SERVOMAX` = 512) correspond to standard 1ms–2ms PWM pulse signals. Adjust in software if physical calibration varies across servo models.
