@@ -43,7 +43,7 @@ You are free to purchase these components from any vendor or platform of your ch
 ### 5. Micro Servo Motors (SG90 or MG90S)
 - Quantity: 3
 - Description: Compact micro servos for Wrist Roll, Wrist Pitch, and Gripper actuation.
-- **Author Build Note**: This specific build uses **SG90 micro servos**, but you are free to use **MG90S servos** with zero issues or modifications required.
+- **Build Note**: This specific build uses **SG90 micro servos**, but you are free to use **MG90S servos** with zero issues or modifications required.
 - **Gear Type Difference**:
   - **SG Series (SG90)**: Features plastic / nylon gears. Lightweight and budget-friendly.
   - **MG Series (MG90S)**: Features metal gears. Provides higher durability, resistance to mechanical wear, and better torque under load.
